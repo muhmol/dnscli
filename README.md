@@ -41,3 +41,22 @@ Run the unit tests with:
 ```console
 python -m unittest discover -s tests
 ```
+
+## Build Windows distributions
+
+The portable executable includes Python and does not require Python on the
+target Windows computer. Build it on Windows; the installer is per-user and
+creates a Start Menu shortcut, an optional desktop shortcut, and an uninstaller.
+Changing DNS still requires running DNS CLI as administrator.
+
+Install Python 3.15, then run these commands from PowerShell:
+
+```powershell
+py -3.15 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
+```
+
+The outputs are `dist\DNSCLI.exe` and, with Inno Setup 6 installed,
+`dist\installer\DNSCLI-Setup.exe`. To build only the portable executable, use
+`powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -PortableOnly`.
