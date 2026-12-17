@@ -11,11 +11,14 @@ Developer, and Exit.
 ├── dnscli/
 │   ├── __init__.py
 │   ├── app.py
+│   ├── windows_dns.py
 │   └── pages/
 │       ├── __init__.py
 │       ├── developer.py
 │       ├── set_dns.py
 │       └── tutorial.py
+├── tests/
+│   └── test_windows_dns.py
 └── README.md
 ```
 
@@ -27,5 +30,14 @@ From this folder, run:
 python main.py
 ```
 
-The Set DNS page is currently a placeholder; it does not change system network
-settings.
+On Windows, the Set DNS page can apply Cloudflare or Google DNS, accept custom
+IPv4/IPv6 addresses, switch to automatic DNS (DHCP), and restore the previous
+persistent DNS configuration per address family. Applying or restoring
+settings requires running the program as an administrator. The previous DNS
+configuration is saved under `%LOCALAPPDATA%\DNSCLI\dns-backups.json`.
+
+Run the unit tests with:
+
+```console
+python -m unittest discover -s tests
+```
